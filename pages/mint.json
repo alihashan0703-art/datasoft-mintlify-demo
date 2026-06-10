@@ -1,0 +1,10 @@
+{
+  "$schema": "https://mintlify.com/schema.json",
+  "name": "DataSoft Docs Demo",
+  "navigation": [
+    {
+      "group": "Deals",
+      "pages": ["corporate-deal"]
+    }
+  ]
+}
