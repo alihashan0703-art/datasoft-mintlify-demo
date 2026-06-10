@@ -1,0 +1,194 @@
+---
+title: Corporate Deal Creation
+description: Guide to creating and managing Corporate Deals in the system
+---
+
+# Corporate Deal Creation
+
+## Overview
+
+A **Corporate Deal** is a contract between a Currency Trader and a Client.
+
+It includes:
+- Currencies being bought and sold
+- Transaction amount
+- Exchange rate between currencies
+
+This guide explains how to create and process a Corporate Deal.
+
+---
+
+## Steps to Create a Corporate Deal
+
+Navigate to:
+
+**Dealing → Corporate Dealing → New**
+
+---
+
+## 1. Select Client
+
+Click the **Client** field and choose a client.
+
+The system automatically fills:
+- Default Address  
+- Default Booker  
+
+You can override these using dropdowns.
+
+---
+
+## 2. Select Trader
+
+Click the **Trader** field and choose a trader from the list.
+
+---
+
+## 3. Entry & Value Date
+
+- Entry Date → defaults to today  
+- Value Date → can be selected manually  
+
+---
+
+## 4. Deal Type (Auto-Calculated)
+
+Based on Value Date:
+
+### Spot Deal
+Value Date is within FWD days from Entry Date.
+
+### Fixed Dated Forward
+Value Date exceeds FWD days.
+- No Start Date required
+- Start Date is disabled
+
+### Window Forward
+Value Date exceeds FWD days.
+- Client can draw down anytime between Start Date and Value Date
+
+---
+
+## 5. Fiscal Period
+
+Automatically populated based on Entry Date.
+
+:::warning
+If Fiscal Period does not auto-populate, open the relevant Fiscal Period before proceeding.
+:::
+
+---
+
+## 6. Inventory Setup
+
+Select:
+
+- Inventory Org (mandatory)
+- Sub Inventory Org (for reporting)
+
+Example:
+- USD/CAD → CAD-based Inventory Org  
+- USD/EUR → USD-based Inventory Org  
+
+---
+
+## Deal Transaction
+
+### Buy Currency
+Currency purchased from client
+
+### Buy Amount
+Amount being purchased
+
+### Exchange Rate
+Auto-populated from rate service and visible to client
+
+### Market Rate
+Internal rate used for profitability (not visible to client)
+
+### Sell Currency
+Currency sold to client
+
+### Sell Amount
+Automatically calculated
+
+---
+
+## 💾 Save & Post
+
+:::tip
+Click **Save** to generate a Deal Number.
+:::
+
+Then click:
+
+**Post → Posts transaction to GL**
+
+---
+
+## Payments & Settlements
+
+### Payment Tab
+Defines how the client funds the deal.
+
+- Creates Accounts Receivable requisition
+- No GL posting yet
+
+### Settlement Tab
+Defines payout to client.
+
+- Creates Accounts Payable requisition
+- No GL posting yet
+
+---
+
+## Payment Fields
+
+- Action → payment method  
+- Currency → transaction currency  
+- Amount → value  
+- Value Date → expected settlement date  
+- Payee → selected recipient  
+- Account → bank or internal account  
+
+---
+
+## Finalizing Requisitions
+
+### Step 1
+Click **Finalize Requisitions**
+
+### Step 2
+Select:
+- Payments
+- Settlements
+
+Click **Finalize**
+
+---
+
+### Step 3
+Click **Post Requisition**
+
+---
+
+## Result
+
+After posting:
+
+- Receipt/Paid flag is generated  
+- Receipt number is created  
+- Payment number is created  
+
+---
+
+## 🎯 Summary
+
+A Corporate Deal goes through:
+
+1. Deal creation  
+2. Transaction setup  
+3. Save & Post  
+4. Payment & Settlement creation  
+5. Requisition finalization  
+6. Posting to accounting system  
